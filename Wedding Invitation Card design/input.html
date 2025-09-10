@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitation Website</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7ff;
+      
+    }
+
+  
+    .navbar-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #e6e9ff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+    
+    }
+
+    /* Logo */
+    .logo img {
+      height: 70px;
+    }
+
+    /* Search box */
+    .search-box {
+      flex: 1;
+      margin: 0 40px;
+      display: flex;
+      align-items: center;
+      max-width: 400px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px 0 0 6px;
+      outline: none;
+    }
+
+    .search-box button {
+      padding: 10px 14px;
+      border: 1px solid #ccc;
+      border-left: none;
+      background: #fff;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+    }
+
+    .search-box button:hover {
+      background: #f1f1f1;
+    }
+
+    /* Icons */
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icons img {
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .icons img:hover {
+      transform: scale(1.1);
+    }
+
+    /* NAVBAR */
+    .navbar {
+
+      padding: 30px;
+      gap: 30px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 8px 12px;
+      position: relative
+      
+    }
+
+    .navbar a:hover {
+      color: #444;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fcdca5;
+      min-width: 200px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.15);
+      padding: 10px 0;
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 16px;
+      color: #000;
+      font-weight: normal;
+    }
+
+    .dropdown-content a:hover {
+      background: #ffeabf;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+
+
+
+/* Hero */
+.hero {
+  
+  text-align: center;
+  padding: 30px 20px;
+
+
+}
+
+.hero-text {
+  background: white;
+  box-sizing: border-box;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+.hero-text h2 {
+  margin-bottom: 50px;
+}
+
+.hero-text p {
+  margin-bottom: 20px;
+  text-transform: inherit;
+  text-align: center;
+}
+
+.hero-text button {
+  padding: 10px 20px;
+  background: orange;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.hero-text button:hover {
+  background-color: 
+#d48806;}
+
+.showcase {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.showcase h2 {
+  margin-bottom: 10px;
+}
+
+.card-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  width: 200px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  gap: 30px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+    
+ h2 {
+      text-align: center;
+      margin: 20px 0 10px;
+      color: #222;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    /* Grid layout */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* Card design */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+    }
+
+    .card-body {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card-title {
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+
+    .price {
+      margin-top: 5px;
+      font-weight: bold;
+      color: #a00;
+    }
+
+    /* Action buttons */
+    .card-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover .card-actions {
+      opacity: 1;
+    }
+
+    .action-btn {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .action-btn:hover {
+      background: #f5e8ff;
+      transform: scale(1.1);
+    }
+
+    /* Banner section */
+    .banner-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .banner {
+      flex: 1 1 300px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Responsive fix */
+    @media (max-width: 600px) {
+      .card-title {
+        font-size: 13px;
+      }
+      .price {
+        font-size: 13px;
+      }
+    }
+
+  h2 {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+.summer{ 
+margin-left: 450px;
+width: 50px;
+}
+
+
+.image{
+   margin: 200px;
+}
+
+    /* Invitation Collections */
+    .collections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .collection-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .collection-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .collection-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .collection-card:hover img {
+      transform: scale(1.05);
+    }
+    .collection-card h3 {
+      margin: 15px 0 5px;
+      font-size: 16px;
+    }
+    .btn {
+      display: inline-block;
+      margin: 10px 0 20px;
+      padding: 10px 20px;
+      background: #fbb03b;
+      color: #000;
+      font-weight: bold;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+    .btn:hover {
+      background: #e6991f;
+      color: #fff;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .testimonial-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .testimonial-card {
+      background: #fff;
+      padding: 25px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .testimonial-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+    .testimonial-card h3 {
+      margin: 8px 0 5px;
+      font-size: 18px;
+    }
+    .testimonial-card p {
+      font-size: 14px;
+      color: #555;
+    }
+    .stars {
+      margin-top: 10px;
+      color: #ff9800;
+      font-size: 18px;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 20px auto 0;
+    }
+    .step {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .step:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .step img {
+      width: 50px;
+      margin-bottom: 10px;
+    }
+    .step p {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Responsive Text */
+    @media (max-width: 600px) {
+      h2 {
+        font-size: 20px;
+      }
+      .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+    }
+
+
+/* Footer */
+footer {
+  background-color: lightyellow;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 20px;
+}
+
+.footer-section {
+  max-width: 220px;
+}
+
+.footer-section h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #111;
+}
+
+.footer-section p {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+
+
+
+    
+  </style>
+</head>
+<body>
+
+  <!--  Navbar -->
+  <div class="navbar-header">
+    <!-- Header Section -->
+    <div class="header">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="download__23_-removebg-preview.png" width="200" height="200" alt="Cherish by">
+
+      
+      </div>
+
+      <!-- Search Box -->
+      <div class="search-box">
+        <input type="text" placeholder="Search...">
+        <button><img src="https://img.icons8.com/ios-filled/24/search.png" alt="Search"></button>
+      </div>
+
+      <!-- Icons -->
+      <div class="icons">
+        <a href="login.html"><img src="https://img.icons8.com/ios-filled/50/user.png" alt="User"></a>
+
+        <a href="wishlist.html"><img src="https://img.icons8.com/ios-filled/50/like.png" alt="Wishlist"></a>
+        <a href="cart.html"><img src="https://img.icons8.com/ios-filled/50/shopping-cart.png" alt="Cart"></a>
+      </div>
+    </div>
+
+    <!-- Navbar Section -->
+    <div class="navbar">
+      <a href="#">Home</a>
+      <a href="Wedding Invitation.html">Wedding Invitation</a>
+
+      <div class="dropdown">
+        <a href="#">Special Occasions ▾</a>
+        <div class="dropdown-content">
+          <a href="#">Birthday Invitations</a>
+          <a href="#">Puperty Cards</a>
+          <a href="#">Luxury Invitations</a>
+          <a href="#">Ear Boring Cards</a>
+          <a href="#">Engagement Cards</a>
+          <a href="#">House Warming</a>
+          <a href="#">Anniversary Cards</a>
+        </div>
+      </div>
+
+      
+<div class="dropdown">
+        <a href="#">Theme Cards ▾</a>
+        <div class="dropdown-content">
+          <a href="#">Beach Theme Cards</a>
+          <a href="#">Bride Theme Cards</a>
+          <a href="#">Box Cards</a>
+          <a href="#">Single sheet Cards</a>
+        </div>
+      </div>
+
+    
+<div class="dropdown">
+        <a href="#">Scroll Invitation ▾</a>
+        <div class="dropdown-content">
+          <a href="#">Small size Scroll </a>
+          <a href="#">Box Scroll</a>
+          <a href="#">Only Scroll</a>
+          <a href="#">High End Scroll</a>
+        </div>
+</div>
+
+
+<div class="dropdown">
+        <a href="#">Theme Cards ▾</a>
+        <div class="dropdown-content">
+          <a href="#">Beach Theme Cards</a>
+          <a href="#">Bride Theme Cards</a>
+          <a href="#">Box Cards</a>
+          <a href="#">Single sheet Cards</a>
+        </div>
+      </div>
+
+
+      <div class="dropdown">
+        <a href="#">Digital Invitation ▾</a>
+        <div class="dropdown-content">
+          <a href="#">Whatsapp Cards </a>
+          <a href="#">Save the date Cards</a>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Your Love Story Begins Here</h2>
+      <p>
+        Create stunning wedding invitations that capture the essence of your special day.
+       Elegant designs, heartfelt words, and everything you need to make your first impression unforgettable.
+      </p>
+      <button>Get your style</button>
+    </div>
+  </section>
+
+<!--image-->
+
+
+  <div class="image">
+    
+    <img src="layout 1.jpeg">
+    
+  </div>
+
+
+  <!-- Card Showcase -->
+  <section class="showcase">
+    <h2>Unique & Exclusive Invitation Cards</h2>
+    <p>Because Each Wedding is Truly Unique and Memorable</p>
+    <div class="card-grid">
+      <div class="card">
+        <img src="Editable_Indian_Wedding_Invitations___Hindu_Wedding_Invite___Flower_Frame_Wedding_Card___Printable___Instant_Download___Corjl_IWIM_-_Etsy_UK-removebg-preview.png" alt="Hindu Wedding Card">
+        <h3>Hindu Wedding Cards</h3>
+      </div>
+      <div class="card">
+        <img src="download__10_-removebg-preview.png" alt="Luxury Cards">
+        <h3>Luxury Cards</h3>
+      </div>
+      <div class="card">
+        <img src="Invitation_Luxury_PSD__High_Quality_Free_PSD_Templates_for_Download___Freepik-removebg-preview.png" alt="Floral Wedding Cards">
+        <h3>Floral Wedding Cards</h3>
+      </div>
+    </div>
+  </section>
+
+<!-- Theme Based Invitation -->
+  <h2>Theme Based Invitation</h2>
+  <p class="section-subtitle">Theme Based Invitation</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <img src="Beach_Wedding_Invitation_Set__Wedding_Invitation_Template_2_Set__Editable_Wedding_Invitation__Editable_on_Canva___Digital_Download__Seashell-removebg-preview.png" alt="Beach Theme">
+      <div class="card-body">
+        <p class="card-title">Beach Theme Cards</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="Evite_Paperless_Wedding_Invitation_Aqua_Love_Birds-removebg-preview.png" alt="Birds Theme Cards">
+      <div class="card-body">
+        <p class="card-title">Birds Theme Cards</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="Watercolor_Arabian_Lattice_Arch_Muslim_Wedding_Invitation-removebg-preview.png" alt="Palace Theme">
+      <div class="card-body">
+        <p class="card-title">Palace Theme Cards</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banners -->
+  <div class="banner-container">
+    <img src="layout2.jpeg">
+  </div>
+
+  <!-- Affordable Cards -->
+  <h2>Simple and Affordable Wedding Cards</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <img src="Wedding_card_design_in_red_satin_cloth-removebg-preview.png" alt="Red Card">
+      <div class="card-actions">
+       
+      </div>
+      <div class="card-body">
+        <p class="card-title">Red Invite Card with Bride And Groom Names</p>
+        <p class="price">Rs.10.25</p>
+        <p class="♡">♡ 🛒</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="Download_Decorative_Hindu_Wedding_Card_Vector_for_free-removebg-preview.png" alt="Red Yellow Card">
+      <div class="card-actions">
+       
+      </div>
+      <div class="card-body">
+        <p class="card-title">Simple Red and Yellow Card Invite with Bride And Groom Names</p>
+        <p class="price">Rs.5.00</p>
+ <p class="♡">♡ 🛒</p>
+      </div>
+    </div>
+
+    
+
+    <div class="card">
+      <img src="Indian_Hindu_Wedding_Royal_Golden_Peacock_Maroon____Rahul_-removebg-preview.png" alt="Brown Card">
+      <div class="card-actions">
+      </div>
+      <div class="card-body">
+        <p class="card-title">Brown with Vinayagar Picture Invite with Bride And Groom Names</p>
+        <p class="price">Rs.7.00</p>
+         <p class="♡">♡ 🛒</p>
+      </div>
+    </div>
+  </div>
+
+<div class="summer">
+  <img src="summer.jpg">
+</div>
+
+
+<!-- Invitation Collections -->
+  <h2>Invitation Collections</h2>
+  <div class="collections">
+    <div class="collection-card">
+      <img src="Bride+and+Groom+blessing.webp" alt="Hindu Invitations">
+      <h3>Hindu Invitation Collections</h3>
+      <a href="buy now.html" class="btn">Buy Now</a>
+    </div>
+    <div class="collection-card">
+      <img src="download.jpg" alt="Christian Invitations">
+      <h3>Christian Invitation Collections</h3>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="collection-card">
+      <img src="muslim wedding images.jpg" alt="Muslim Invitations">
+      <h3>Muslim Invitation Collections</h3>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="collection-card">
+      <img src="interfaith wedding images.jpg" alt="Interfaith Invitations">
+      <h3>Interfaith Invitation Collections</h3>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testimonials">
+    <h2>WHAT CLIENT SAY ABOUT US</h2>
+    <div class="testimonial-container">
+      <div class="testimonial-card">
+        <img src="male profile.jpg" alt="James">
+        <h3>James</h3>
+        <p><strong>Absolutely beautiful invites!</strong><br>
+        The paper felt luxurious, printing flawless. Everyone keeps asking where we got them!</p>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="testimonial-card">
+        <img src="haritha.jpg" alt="Harshitha">
+        <h3>Harshitha</h3>
+        <p><strong>Customized to perfection</strong><br>
+        Colors, fonts, wording — everything was exactly how we imagined. Fast turnaround too!</p>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="testimonial-card">
+        <img src="santhosh.jpg" alt="Santhosh">
+        <h3>Santhosh</h3>
+        <p><strong>Great quality at a great price.</strong><br>
+        Affordable yet premium. Arrived quickly and packaged beautifully.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <div class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <img src="order sample.png" alt="Order Sample">
+        <p>Order Sample</p>
+      </div>
+      <div class="step">
+        <img src="sample.png" alt="Get Sample">
+        <p>Get Sample in 5 Days</p>
+      </div>
+      <div class="step">
+        <img src="digital draft.png" alt="Approve Draft">
+        <p>Approve Digital Draft</p>
+      </div>
+      <div class="step">
+        <img src="bulk.png" alt="Place Order">
+        <p>Place Your Bulk Order</p>
+      </div>
+      <div class="step">
+        <img src="delivery.png" alt="Delivery">
+        <p>Print & Delivery</p>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!-- Footer -->
+  <footer>
+    <div class="footer-section">
+      <div>
+        <div class="logo"><img src="download__23_-removebg-preview.png" width="150"  height="200"></div>
+        <strong>Largest Wedding Cards Collection in Chennai</strong>
+        <br><br>
+        Follow us with: 
+        <span>📷</span> <span>📘</span> <span>▶️</span> <span>📱</span>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Information</h4>
+      <p>About Us</p>
+      <p>Contact Us</p>
+      <p>FAQ</p>
+      <p>How to order wedding invitation online?</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Access</h4>
+      <p>Home</p>
+      <p>Wedding Cards</p>
+      <p>Hindu Wedding Cards</p>
+    </div>
+    <div class="footer-section">
+      <h4>Contact Us</h4>
+      <p>📞 +91 9876543210</p>
+      <p>📧 wedtype@weddingcards.com</p>
+      <p>⏰ 10.00 AM – 10.00 PM</p>
+      <p>🗓 Monday – Sunday</p>
+    </div>
+  </footer>
+
+
+  
+
+</body>
+</html>

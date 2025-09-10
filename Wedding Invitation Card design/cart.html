@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e9eafc;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .cart-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      width: 650px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    table th, table td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    table th {
+      background: #f9f9f9;
+      font-weight: bold;
+    }
+
+    .product-box {
+      background: orange;
+      color: #fff;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .totals {
+      text-align: right;
+      margin-top: 10px;
+      line-height: 1.8em;
+    }
+
+    .warning {
+      color: red;
+      font-weight: bold;
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-continue {
+      background: orange;
+      color: white;
+    }
+
+    .btn-checkout {
+      background: #555;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Tax</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="product-box">
+              SKU: KSN0054 <br> SN (SN 54)
+            </div>
+          </td>
+          <td>2</td>
+          <td>Rs.65.00</td>
+          <td>18%</td>
+          <td>Rs.130.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <p>Sub Total: Rs.130.00</p>
+      <p>Total Tax: Rs.23.40</p>
+      <p><strong>Total: Rs.153.40</strong></p>
+    </div>
+
+    <div class="warning">
+      TO CHECKOUT PLEASE ADD MINIMUM 100 ITEMS TO THE CART
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-continue">Continue Shopping</button>
+      <button class="btn btn-checkout">Checkout</button>
+    </div>
+  </div>
+</body>
+</html>
